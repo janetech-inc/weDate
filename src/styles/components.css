@@ -282,3 +282,98 @@
   color: var(--muted);
   font-size: 15px;
 }
+
+/* B1 · Messages-style SMS screen */
+.sms {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sms-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.sms-sender {
+  font-weight: 600;
+  font-size: 15px;
+}
+.sms-timestamp {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.sms-thread {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.sms-bubble {
+  max-width: 82%;
+  background: #e9e9eb;
+  color: var(--ink);
+  padding: 10px 14px;
+  border-radius: 20px;
+  border-bottom-left-radius: 6px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.sms-link-card {
+  display: flex;
+  flex-direction: column;
+  width: 82%;
+  margin-top: 4px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #e9e9eb;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 80ms ease;
+}
+.sms-link-card:active {
+  transform: scale(0.99);
+}
+.sms-link-card:focus-visible {
+  outline: 3px solid var(--accent-tint);
+  outline-offset: 2px;
+}
+.sms-link-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  background: var(--accent-tint);
+}
+.sms-link-mark {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+.sms-link-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px 12px;
+}
+.sms-link-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+.sms-link-url {
+  color: var(--muted);
+  font-size: 13px;
+  font-feature-settings: 'calt' 0;
+}
+.sms-hint {
+  margin-top: auto;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
