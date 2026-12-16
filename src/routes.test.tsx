@@ -43,3 +43,15 @@ describe('route map', () => {
     expect(html).toContain(`data-screen="${id}"`);
   });
 });
+
+describe('C1 · Supporter welcome', () => {
+  it('shows the copy, three steps and routes both links', () => {
+    const html = renderAt('/c/welcome');
+    expect(html).toContain('Help someone you love find their person.');
+    expect(html).toContain('Make a quick supporter profile');
+    expect(html).toContain('Invite your daughter, son, niece or friend');
+    expect(html).toContain('Suggest people you know who might click');
+    expect(html).toContain('href="/a/welcome"');
+    expect(html).toContain('href="/c/profile"');
+  });
+});
