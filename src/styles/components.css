@@ -527,3 +527,43 @@ fieldset.field > .field-label {
   margin-top: auto;
   padding-top: 4px;
 }
+
+/* B4 · Who comes to mind */
+.screen[data-screen='B4'] {
+  min-height: 0;
+}
+.suggest {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.suggest-top {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.suggest-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.suggest-sub {
+  color: var(--body-muted);
+  font-size: 16px;
+}
+.suggest-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 calc(var(--screen-pad) * -1);
+  padding: 2px var(--screen-pad) 4px;
+}
+.suggest-footer {
+  flex-shrink: 0;
+  padding-top: 4px;
+}

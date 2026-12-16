@@ -3,6 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import App from './App';
 import { screenRoutes } from './routes';
+import { inviteLabel } from './screens/B4Suggest';
 
 const expectedPaths = [
   '/a/welcome',
@@ -91,5 +92,35 @@ describe('B3 · supporter profile (quick)', () => {
     expect(html).toContain('href="/b/suggest"');
     expect(html).toContain('Continue');
     expect(html).not.toContain('coming in its card');
+  });
+});
+
+describe('B4 · who comes to mind', () => {
+  it('shows the copy, step 2 of 2, default selection and routes', () => {
+    const html = renderAt('/b/suggest');
+    expect(html).toContain('href="/b/profile"');
+    expect(html).toContain('aria-valuenow="2"');
+    expect(html).toContain('aria-valuemax="2"');
+    expect(html).toContain('Who comes to mind?');
+    expect(html).toContain('Pick single people you&#x27;d happily introduce.');
+    expect(html).toContain('unless it&#x27;s a mutual yes.');
+    for (const name of ['Daniel Okafor', 'Chris Walker', 'Anita Rao', 'Ben Fischer', 'Sam Torres', 'Elena Marks']) {
+      expect(html).toContain(name);
+    }
+    for (const sub of ['Work', 'Church group', 'Neighbour', 'Book club']) {
+      expect(html).toContain(sub);
+    }
+    expect((html.match(/role="checkbox"/g) ?? []).length).toBe(6);
+    expect((html.match(/aria-checked="true"/g) ?? []).length).toBe(2);
+    expect(html).toContain('href="/b/sent"');
+    expect(html).toContain('Invite 2 people');
+    expect(html).not.toContain('coming in its card');
+  });
+
+  it('labels the button for zero, one and many people', () => {
+    expect(inviteLabel(0)).toBe('Skip for now');
+    expect(inviteLabel(1)).toBe('Invite 1 person');
+    expect(inviteLabel(2)).toBe('Invite 2 people');
+    expect(inviteLabel(6)).toBe('Invite 6 people');
   });
 });
