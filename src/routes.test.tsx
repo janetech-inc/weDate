@@ -112,3 +112,23 @@ describe('A5 · Pick your people', () => {
     expect(html).toMatch(/3<!-- --> <!-- -->people<!-- --> selected/);
   });
 });
+
+describe('A6 · Review invite', () => {
+  it('shows the copy, step 5 progress, preview card and routes', () => {
+    const html = renderAt('/a/review');
+    expect(html).toContain('Here&#x27;s what they&#x27;ll get');
+    expect(html).toContain('A text from you, with a private link. Nothing goes out until you tap send.');
+    expect(html).toContain('Mom, Sarah, Mike');
+    expect(html).toContain('Message preview');
+    expect(html).toContain('Mona is asking for your help finding someone special.');
+    expect(html).toContain('nobody is told who you suggest.');
+    expect(html).toContain('Your note');
+    expect(html).toContain('“You all know me best. Who comes to mind?”');
+    expect(html).toContain('They can say no thanks. You won&#x27;t be told who declined.');
+    expect(html).toContain('href="/a/pick"');
+    expect(html).toContain('href="/a/sent"');
+    expect(html).toContain('Send to 3 people');
+    expect(html).toContain('aria-valuenow="5"');
+    expect((html.match(/class="avatar"/g) ?? []).length).toBe(3);
+  });
+});

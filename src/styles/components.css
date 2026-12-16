@@ -576,3 +576,89 @@
   font-size: 15px;
   font-weight: 500;
 }
+
+/* A6 · Review invite */
+.review {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.review-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.review-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.review-sub {
+  color: var(--body-muted);
+  font-size: 16px;
+}
+.review-recipients {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.review-stack {
+  display: flex;
+}
+.review-stack .avatar {
+  border: 2.5px solid var(--bg);
+}
+.review-stack .avatar + .avatar {
+  margin-left: -12px;
+}
+.review-names {
+  font-weight: 600;
+  font-size: 16px;
+}
+.review-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.review-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.review-message {
+  font-size: 16px;
+  color: var(--ink);
+}
+.review-message-muted {
+  font-size: 15px;
+  color: var(--body-muted);
+}
+.review-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 4px 0;
+  width: 100%;
+}
+.review-note {
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink);
+}
+.review-helper {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+.review-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
