@@ -53,3 +53,16 @@ describe('A1 · Welcome', () => {
     expect(html).toContain('>You</text>');
   });
 });
+
+describe('A2 · Your photos', () => {
+  it('shows the copy, 2/5 starting count and routes', () => {
+    const html = renderAt('/a/photos');
+    expect(html).toContain('Show your real self');
+    expect(html).toContain('href="/a/welcome"');
+    expect(html).toContain('href="/a/privacy"');
+    expect(html).toContain('aria-valuenow="1"');
+    expect((html.match(/class="photo-tile is-filled"/g) ?? []).length).toBe(2);
+    expect((html.match(/<button[^>]*class="photo-tile/g) ?? []).length).toBe(5);
+    expect(html).toMatch(/2<!-- -->\/<!-- -->5/);
+  });
+});
