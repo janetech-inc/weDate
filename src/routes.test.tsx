@@ -66,3 +66,16 @@ describe('A2 · Your photos', () => {
     expect(html).toMatch(/2<!-- -->\/<!-- -->5/);
   });
 });
+
+describe('A3 · You stay in control', () => {
+  it('shows the copy, step 2 progress and routes', () => {
+    const html = renderAt('/a/privacy');
+    expect(html).toContain('You stay in control');
+    expect(html).toContain('Small thumbnail and first name only');
+    expect(html).toContain('href="/a/photos"');
+    expect(html).toContain('href="/a/contacts"');
+    expect(html).toContain('Sounds good');
+    expect(html).toContain('aria-valuenow="2"');
+    expect((html.match(/class="privacy-item"/g) ?? []).length).toBe(4);
+  });
+});
