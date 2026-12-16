@@ -400,3 +400,80 @@
 .photos-actions {
   margin-top: auto;
 }
+
+/* A3 · You stay in control */
+.privacy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.privacy-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.privacy-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.privacy-sub {
+  color: var(--body-muted);
+  font-size: 16px;
+}
+.privacy-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+}
+.privacy-preview-text {
+  min-width: 0;
+}
+.privacy-preview-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.privacy-preview-sub {
+  color: var(--muted);
+  font-size: 14px;
+}
+.privacy-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.privacy-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--body-muted);
+  font-size: 15px;
+}
+.privacy-item strong {
+  color: var(--ink);
+}
+.privacy-check {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: -1px;
+}
+.privacy-actions {
+  margin-top: auto;
+}
