@@ -75,3 +75,26 @@ describe('C2 · Supporter profile', () => {
     expect(html).toContain('>Continue<');
   });
 });
+
+describe('C3 · Invite your single', () => {
+  it('shows the copy, five radio contacts with Mona selected, and routes back and send', () => {
+    const html = renderAt('/c/invite');
+    expect(html).toContain('Who are you helping?');
+    expect(html).toContain(
+      'Choose one person from your contacts. We&#x27;ll send them a private invite from you.',
+    );
+    for (const name of ['Mona', 'Jake', 'Nina Alvarez', 'Tom Hughes', 'Rosa Lin']) {
+      expect(html).toContain(name);
+    }
+    expect(html.match(/role="radio"/g)).toHaveLength(5);
+    expect(html.match(/aria-checked="true"/g)).toHaveLength(1);
+    expect(html).toContain(
+      'Nothing about them is shown to anyone until they accept and choose who can see them.',
+    );
+    expect(html).toContain('aria-valuenow="2"');
+    expect(html).toContain('aria-valuemax="3"');
+    expect(html).toContain('href="/c/profile"');
+    expect(html).toContain('href="/b/suggest"');
+    expect(html).toMatch(/Send invite to (<!-- -->)?Mona/);
+  });
+});
