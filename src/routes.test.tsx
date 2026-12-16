@@ -132,3 +132,20 @@ describe('A6 · Review invite', () => {
     expect((html.match(/class="avatar"/g) ?? []).length).toBe(3);
   });
 });
+
+describe('A7 · Your circle has been asked', () => {
+  it('shows the copy, three steps and routes both links', () => {
+    const html = renderAt('/a/sent');
+    expect(html).toContain('Your circle has been asked.');
+    expect(html).toContain('Now we wait for them to think of someone.');
+    expect(html).toContain('We&#x27;ll tell you quietly when a first introduction is ready.');
+    expect(html).toContain('Mom, Sarah and Mike get your text.');
+    expect(html).toContain('They suggest people they know, privately.');
+    expect(html).toContain('No like counts, no “who viewed you.”');
+    expect((html.match(/class="sent-step"/g) ?? []).length).toBe(3);
+    expect(html).toContain('class="btn btn-dark" href="/b/text"');
+    expect(html).toContain('See what Mom receives');
+    expect(html).toContain('href="/a/welcome"');
+    expect(html).toContain('Restart prototype');
+  });
+});
