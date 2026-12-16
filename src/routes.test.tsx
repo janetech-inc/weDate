@@ -43,3 +43,13 @@ describe('route map', () => {
     expect(html).toContain(`data-screen="${id}"`);
   });
 });
+
+describe('A1 · Welcome', () => {
+  it('shows the copy and routes both buttons', () => {
+    const html = renderAt('/a/welcome');
+    expect(html).toContain('Let the people who love you do the introducing.');
+    expect(html).toContain('href="/a/photos"');
+    expect(html).toContain('href="/c/welcome"');
+    expect(html).toContain('>You</text>');
+  });
+});
