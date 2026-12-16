@@ -55,3 +55,23 @@ describe('C1 · Supporter welcome', () => {
     expect(html).toContain('href="/c/profile"');
   });
 });
+
+describe('C2 · Supporter profile', () => {
+  it('shows the copy, fields and routes back and continue', () => {
+    const html = renderAt('/c/profile');
+    expect(html).toContain('Tell us about you');
+    expect(html).toContain(
+      'People you suggest will see who is behind the introduction. Your photo is optional.',
+    );
+    expect(html).toContain('Add a photo (optional)');
+    expect(html).toContain('First name');
+    expect(html).toContain('value="Linda"');
+    expect(html).toContain('What kind of person do you hope they meet?');
+    expect(html).toContain('placeholder="Someone kind, curious, and good with my family…"');
+    expect(html).toContain('aria-valuenow="1"');
+    expect(html).toContain('aria-valuemax="3"');
+    expect(html).toContain('href="/c/welcome"');
+    expect(html).toContain('href="/c/invite"');
+    expect(html).toContain('>Continue<');
+  });
+});
