@@ -93,3 +93,22 @@ describe('A4 · Contacts permission', () => {
     expect(html).toContain('aria-valuenow="3"');
   });
 });
+
+describe('A5 · Pick your people', () => {
+  it('shows the copy, step 4 progress, default selection and routes', () => {
+    const html = renderAt('/a/pick');
+    expect(html).toContain('Pick your people');
+    expect(html).toContain('Choose the ones you trust to think of you. Start with two or three.');
+    expect(html).toContain('Search contacts');
+    expect(html).toContain('href="/a/contacts"');
+    expect(html).toContain('href="/a/review"');
+    expect(html).toContain('Review invites');
+    expect(html).toContain('aria-valuenow="4"');
+    for (const name of ['Mom', 'Sarah (sister)', 'Aunt Carol', 'Mike Reyes', 'Priya Nair', 'Dev Patel', 'Jordan Kim']) {
+      expect(html).toContain(name);
+    }
+    expect((html.match(/role="checkbox"/g) ?? []).length).toBe(7);
+    expect((html.match(/aria-checked="true"/g) ?? []).length).toBe(3);
+    expect(html).toMatch(/3<!-- --> <!-- -->people<!-- --> selected/);
+  });
+});
