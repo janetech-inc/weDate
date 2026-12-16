@@ -124,3 +124,18 @@ describe('B4 · who comes to mind', () => {
     expect(inviteLabel(6)).toBe('Invite 6 people');
   });
 });
+
+describe('B5 · thank you (suggestions sent)', () => {
+  it('shows the confirmation copy and routes to /c/suitor and /b/suggest', () => {
+    const html = renderAt('/b/sent');
+    expect(html).toContain('sent-check');
+    expect(html).toContain('Thank you, Linda.');
+    expect(html).toContain('Your suggestions have been sent a private invite.');
+    expect(html).toContain('Mona isn&#x27;t told who you picked.');
+    expect(html).toContain('info-card');
+    expect(html).toContain('we&#x27;ll introduce them and show that you made the connection.');
+    expect(html).toMatch(/class="btn btn-dark" href="\/c\/suitor">See what Daniel receives</);
+    expect(html).toMatch(/class="text-link" href="\/b\/suggest">Suggest someone else</);
+    expect(html).not.toContain('coming in its card');
+  });
+});
