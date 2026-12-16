@@ -452,3 +452,48 @@ fieldset.field > .field-label {
   flex-direction: column;
   gap: 10px;
 }
+
+/* C4 · Suitor invite landing */
+.suitor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.suitor-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.suitor-inviter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.suitor-inviter-label {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 15px;
+}
+.suitor-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.suitor-sub {
+  color: var(--body-muted);
+  font-size: 16px;
+}
+.suitor-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.suitor-decline {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 15px;
+  padding: 4px;
+}
