@@ -55,3 +55,18 @@ describe('B1 · text a supporter receives', () => {
     expect(html).toContain('Prototype: tap the link card');
   });
 });
+
+describe('B2 · invite landing', () => {
+  it('shows the ask, the three reassurances and routes to /b/profile', () => {
+    const html = renderAt('/b/landing');
+    expect(html).toContain('From your daughter');
+    expect(html).toContain('Mona is asking for your help.');
+    expect(html).toContain('Private and quiet.');
+    expect(html).toContain('You don&#x27;t need to be single.');
+    expect(html).toContain('No pressure.');
+    expect(html).toContain('href="/b/profile"');
+    expect(html).toContain('I&#x27;ll help Mona');
+    expect(html).toContain('Not right now');
+    expect(html).not.toContain('coming in its card');
+  });
+});
