@@ -70,3 +70,26 @@ describe('B2 · invite landing', () => {
     expect(html).not.toContain('coming in its card');
   });
 });
+
+describe('B3 · supporter profile (quick)', () => {
+  it('shows the quick profile form and routes to /b/suggest', () => {
+    const html = renderAt('/b/profile');
+    expect(html).toContain('href="/b/landing"');
+    expect(html).toContain('aria-valuenow="1"');
+    expect(html).toContain('aria-valuemax="2"');
+    expect(html).toContain('A quick profile');
+    expect(html).toContain('About one minute.');
+    expect(html).toContain('Add a photo (optional)');
+    expect(html).toContain('value="Linda"');
+    expect(html).toContain('How do you know Mona?');
+    for (const r of ['Her mom', 'Sister', 'Friend', 'Family', 'Neighbour']) {
+      expect(html).toContain(`>${r}</button>`);
+    }
+    expect(html.match(/aria-pressed="true"/g)).toHaveLength(1);
+    expect(html).toMatch(/class="chip is-selected" aria-pressed="true">Her mom</);
+    expect(html).toContain('Mona in a sentence');
+    expect(html).toContain('href="/b/suggest"');
+    expect(html).toContain('Continue');
+    expect(html).not.toContain('coming in its card');
+  });
+});
