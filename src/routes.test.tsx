@@ -43,3 +43,15 @@ describe('route map', () => {
     expect(html).toContain(`data-screen="${id}"`);
   });
 });
+
+describe('B1 · text a supporter receives', () => {
+  it('shows the SMS copy and links the card to /b/landing', () => {
+    const html = renderAt('/b/text');
+    expect(html).toContain('Text message · Today 4:12 PM');
+    expect(html).toContain('Hi Linda, it&#x27;s weDate on behalf of your daughter Mona.');
+    expect(html).toContain('Help Mona find her person');
+    expect(html).toContain('wedate.app/h/k3x9 · private link');
+    expect(html).toContain('href="/b/landing"');
+    expect(html).toContain('Prototype: tap the link card');
+  });
+});
