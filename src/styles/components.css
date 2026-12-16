@@ -282,3 +282,40 @@
   color: var(--muted);
   font-size: 15px;
 }
+
+/* A1 · Welcome */
+.welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.welcome-header {
+  display: flex;
+  justify-content: center;
+}
+.welcome-art {
+  display: flex;
+  justify-content: center;
+  padding: 0 8px;
+}
+.welcome-illustration {
+  max-width: 300px;
+  height: auto;
+  display: block;
+}
+.welcome-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.welcome-sub {
+  color: var(--body-muted);
+  font-size: 16px;
+}
+.welcome-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
