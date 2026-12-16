@@ -98,3 +98,25 @@ describe('C3 · Invite your single', () => {
     expect(html).toMatch(/Send invite to (<!-- -->)?Mona/);
   });
 });
+
+describe('C4 · Suitor invite landing', () => {
+  it('shows the inviter, copy, three info lines and routes the button', () => {
+    const html = renderAt('/c/suitor');
+    expect(html).toContain('aria-label="weDate"');
+    expect(html).toContain('Invited by Linda');
+    expect(html).toContain('Linda thinks you might hit it off with someone she knows.');
+    expect(html).toContain(
+      'Make your own profile first, so any introduction goes both ways. Then you&#x27;ll see who she has in mind.',
+    );
+    expect(html).toContain('<strong>One person, not a feed.</strong>');
+    expect(html).toContain('This is a personal suggestion, not a swipe deck.');
+    expect(html).toContain('<strong>Private.</strong>');
+    expect(html).toContain('Your profile is only shown to people your circle suggests.');
+    expect(html).toContain('<strong>Your call.</strong>');
+    expect(html).toContain('Say yes or no quietly. Linda is never told if you pass.');
+    expect(html).toContain('href="/a/photos"');
+    expect(html).toContain('>Create my profile<');
+    expect(html).toContain('>Not for me<');
+    expect(html).not.toMatch(/<a[^>]*>Not for me/);
+  });
+});
