@@ -282,3 +282,58 @@
   color: var(--muted);
   font-size: 15px;
 }
+
+/* C1 · Supporter welcome */
+.supporter-welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.supporter-welcome-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.supporter-welcome-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.supporter-welcome-sub {
+  color: var(--body-muted);
+  font-size: 16px;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.step-num {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--accent);
+  min-width: 20px;
+}
+.step-text {
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+}
+.supporter-welcome-actions {
+  margin-top: auto;
+}
