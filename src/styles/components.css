@@ -445,3 +445,10 @@ fieldset.field > .field-label {
   margin-top: auto;
   padding-top: 4px;
 }
+
+/* C3 · Invite your single */
+.invite-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
