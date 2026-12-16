@@ -477,3 +477,41 @@
 .privacy-actions {
   margin-top: auto;
 }
+
+/* A4 · Contacts permission */
+.contacts {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.contacts-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contacts-tile {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  background: var(--accent-tint);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.contacts-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.contacts-sub {
+  color: var(--body-muted);
+  font-size: 16px;
+}
+.contacts-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

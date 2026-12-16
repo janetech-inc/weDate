@@ -79,3 +79,17 @@ describe('A3 · You stay in control', () => {
     expect((html.match(/class="privacy-item"/g) ?? []).length).toBe(4);
   });
 });
+
+describe('A4 · Contacts permission', () => {
+  it('shows the copy, step 3 progress and routes', () => {
+    const html = renderAt('/a/contacts');
+    expect(html).toContain('Who should help you find your person?');
+    expect(html).toContain('Nobody is messaged automatically.');
+    expect(html).toContain('We don&#x27;t keep your address book.');
+    expect(html).toContain('href="/a/privacy"');
+    expect(html).toContain('Choose from my contacts');
+    expect(html).toContain('I&#x27;ll type a name or number instead');
+    expect((html.match(/href="\/a\/pick"/g) ?? []).length).toBe(2);
+    expect(html).toContain('aria-valuenow="3"');
+  });
+});
